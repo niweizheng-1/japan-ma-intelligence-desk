@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.vercel
+node_modules
+npm-debug.log*
+
+# Local verification artifacts
+edinet_*.json
+edinet_*.html
+edinet_documents_*.json
+intel_response*.json
+jpx_*.html
+
+
+.vercel

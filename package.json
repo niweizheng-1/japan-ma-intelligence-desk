@@ -1,0 +1,9 @@
+{
+  "name": "japan-ma-intelligence-desk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Zero-dependency local tool for tracking Japanese M&A and business signals.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

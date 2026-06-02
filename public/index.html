@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Japan M&A Intelligence Desk</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <div class="brand-mark">JM</div>
+          <div>
+            <h1>Japan M&A Desk</h1>
+            <p>日本商业与并购情报台</p>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-item active">Dashboard</button>
+          <button class="nav-item">Sources</button>
+          <button class="nav-item">Watchlist</button>
+          <button class="nav-item">Exports</button>
+          <button class="nav-item">Strategy Docs</button>
+        </nav>
+
+        <section class="sidebar-panel">
+          <h2>策略文档</h2>
+          <a href="/docs/mvp-blueprint.md" target="_blank">MVP 结构与数据表</a>
+          <a href="/docs/commercial-plan.md" target="_blank">商业化方案与内容日历</a>
+        </section>
+
+        <section class="sidebar-panel">
+          <h2>跟踪公司</h2>
+          <ul id="watchlist" class="watchlist"></ul>
+        </section>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="topbar-title">
+            <h2>情报总览</h2>
+            <p id="statusText">等待加载</p>
+          </div>
+          <div class="controls">
+            <label>
+              <span>天数</span>
+              <select id="daysSelect">
+                <option value="3">3天</option>
+                <option value="7" selected>7天</option>
+                <option value="14">14天</option>
+              </select>
+            </label>
+            <label class="search-control">
+              <span>关键词</span>
+              <input id="queryInput" type="text" placeholder="公司名 / 并购 / 半导体 / 零售" />
+            </label>
+            <label>
+              <span>来源</span>
+              <select id="sourceSelect">
+                <option value="all" selected>全部</option>
+                <option value="news">新闻线索</option>
+                <option value="edinet">EDINET</option>
+              </select>
+            </label>
+            <button id="refreshButton" class="primary-button">刷新</button>
+          </div>
+        </header>
+
+        <section class="kpi-strip">
+          <article class="kpi-card">
+            <span>并购信号</span>
+            <strong id="maSignals">0</strong>
+          </article>
+          <article class="kpi-card">
+            <span>日本商业信号</span>
+            <strong id="businessSignals">0</strong>
+          </article>
+          <article class="kpi-card">
+            <span>TOB 信号</span>
+            <strong id="tobSignals">0</strong>
+          </article>
+          <article class="kpi-card">
+            <span>官方开示</span>
+            <strong id="officialFilings">0</strong>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <section class="panel panel-list">
+            <div class="panel-header">
+              <h3>线索列表</h3>
+              <span id="itemCount">0 条</span>
+            </div>
+            <div id="itemTable" class="item-table"></div>
+          </section>
+
+          <section class="panel panel-detail">
+            <div class="panel-header">
+              <h3>选中条目</h3>
+              <span id="detailType">未选择</span>
+            </div>
+            <div id="detailPanel" class="detail-panel empty-state">
+              选择左侧线索后，这里会给出中文摘要、免费角度和付费角度。
+            </div>
+          </section>
+
+          <section class="panel panel-side">
+            <div class="panel-header">
+              <h3>分发建议</h3>
+              <span>账号矩阵</span>
+            </div>
+            <div id="channelPanel" class="channel-panel">
+              <div class="channel-card">
+                <span>公众号</span>
+                <p>适合做周报、案例复盘、深度收费。</p>
+              </div>
+              <div class="channel-card">
+                <span>小红书</span>
+                <p>适合做图解卡片、切片观点、前端获客。</p>
+              </div>
+              <div class="channel-card">
+                <span>X</span>
+                <p>适合做实时线索流、原文链接和日文侧触达。</p>
+              </div>
+            </div>
+
+            <div class="panel-header compact">
+              <h3>单篇 URL 分析</h3>
+            </div>
+            <div class="url-tool">
+              <input id="urlInput" type="url" placeholder="粘贴单篇文章 URL，做快速分析" />
+              <button id="analyzeButton">分析</button>
+              <div id="urlResult" class="url-result">可用来手动分析单篇网站文章，不做整站抓取。</div>
+            </div>
+          </section>
+        </section>
+
+        <section class="bottom-row">
+          <section class="panel queue-panel">
+            <div class="panel-header">
+              <h3>免费资料队列</h3>
+              <button id="exportFreeButton" class="ghost-button">导出 Markdown</button>
+            </div>
+            <div id="freeQueue" class="queue-list"></div>
+          </section>
+
+          <section class="panel queue-panel">
+            <div class="panel-header">
+              <h3>付费阅读队列</h3>
+              <button id="exportPaidButton" class="ghost-button">导出 Markdown</button>
+            </div>
+            <div id="paidQueue" class="queue-list"></div>
+          </section>
+        </section>
+
+        <section class="panel content-writer-panel">
+          <div class="panel-header">
+            <h3>内容生成器</h3>
+            <div class="writer-actions">
+              <select id="contentModeSelect" aria-label="选择内容类型">
+                <option value="free">免费快讯</option>
+                <option value="paid">付费分析</option>
+                <option value="social">社媒短稿</option>
+              </select>
+              <button id="copyContentButton" class="ghost-button">复制内容</button>
+            </div>
+          </div>
+          <div id="contentOutput" class="content-output empty-state">
+            选择左侧条目后，这里会生成可直接用于公众号、小红书、X 和付费周报的中文内容。
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
